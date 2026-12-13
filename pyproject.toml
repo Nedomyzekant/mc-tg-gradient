@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mc-tg-gradient"
+version = "0.1.0"
+description = "Parse Minecraft MiniMessage formatting and render colored, gradient, and animated <obf> spans into Telegram custom emoji (<tg-emoji>) tiles"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nedomyzekant" }]
+keywords = ["minecraft", "minimessage", "telegram", "telegram-bot", "custom-emoji", "gradient"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    "Pillow>=10.0",
+    "httpx>=0.27",
+    "imageio-ffmpeg>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/Nedomyzekant/mc-tg-gradient"
+Repository = "https://github.com/Nedomyzekant/mc-tg-gradient"
+Issues = "https://github.com/Nedomyzekant/mc-tg-gradient/issues"
+
+[project.scripts]
+mc-tg-gradient = "mc_tg_gradient.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mc_tg_gradient*"]
+
+[tool.setuptools.package-data]
+mc_tg_gradient = ["assets/*.ttf", "assets/*.txt"]
